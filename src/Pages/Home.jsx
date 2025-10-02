@@ -1,18 +1,26 @@
-import React from 'react'
-import Navbar from '../Components/Navbar'
-import Footer from '../Components/Footer'
+import React, { useEffect, useState } from "react";
+import Navbar from "../Components/Navbar";
+import Footer from "../Components/Footer";
 
 const Home = () => {
-  return (
-    
-    <div>
-  
-        
-        <h1 className='text-3xl font-bold underline'>Welcome to HOme</h1>
-        
-        
-    </div>
-  )
-}
+  // component er vitore  data fetch korbo useState ar useEffect diye
+  const [plants, setPlants] = useState([]);
+  useEffect(() => {
+    fetch("https://openapi.programming-hero.com/api/plants")
+      .then((res) => res.json())
+    //   .then((data) => console.log(data.plants));
+        .then((data) => setPlants(data?.plants));
+  }, []);
 
-export default Home
+  return (
+    <div>
+      <p>  Welcome home </p>
+      <p>Plant Card</p>
+      {plants.map((plant) => (
+        <p>{plant.name}</p>
+      ))}
+    </div>
+  );
+};
+
+export default Home;

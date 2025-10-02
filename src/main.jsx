@@ -15,6 +15,7 @@ const router = createBrowserRouter([
     children: [
       {
         index: true,
+        // index true means ei child ke root er sathe open kora
         // path:"/Home",
         // element: <div>Hello World</div>,
         Component: Home,
