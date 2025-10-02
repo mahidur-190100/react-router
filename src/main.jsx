@@ -7,6 +7,7 @@ import Home from "./Pages/Home.jsx";
 import About from "./Pages/About.jsx";
 import Contact from "./Pages/Contact.jsx";
 import Layouts from "./Layouts/Layouts.jsx";
+import PlantDetails from "./Pages/PlantDetails.jsx";
 
 const router = createBrowserRouter([
   {
@@ -19,6 +20,7 @@ const router = createBrowserRouter([
         // path:"/Home",
         // element: <div>Hello World</div>,
         Component: Home,
+        loader: () => fetch("https://openapi.programming-hero.com/api/plants"),
       },
       {
         path: "/About",
@@ -27,6 +29,10 @@ const router = createBrowserRouter([
       {
         path: "/Contact",
         Component: Contact,
+      },
+      {
+        path: "/PlantDetails/:id",
+        Component: PlantDetails ,
       },
     ],
   },

@@ -9,7 +9,7 @@ const Layouts = () => {
         <Navbar></Navbar>
         <main className='min-h-[calc(100vh-285px)]'>
             {/* outlet er kaj content onujai jaiga dokhol kora */}
-            <p> This is root laypot</p>
+            
             <Outlet></Outlet>
         </main>
 
